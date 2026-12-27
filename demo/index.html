@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epochsplit · 训练进度回放</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">
+<svg width="37" height="37" viewBox="0 0 36 36" aria-hidden="true">
+<rect width="36" height="36" rx="10" fill="#5945cc"/>
+<path d="M8 10H28L22 15H8ZM8 18H19L14 23H8ZM8 26H16L21 21H28V29H8Z" fill="white"/></svg>
+Epochsplit</div><span>MoonBit　/　离线模拟</span></header>
+<main>
+  <div class="intro"><div><h1>训练进度回放</h1><p>只确认已经保存结果的节点，剩余任务可以换一组节点继续。</p></div>
+    <div class="row"><button id="reset">重新开始</button><button id="scenario">模拟中间节点掉线</button></div>
+  </div>
+  <section class="card overview">
+    <div class="sectionTitle"><h2>本轮样本 <span id="revision"></span></h2><div class="percent"><strong id="count"></strong> 已确认</div></div>
+    <div class="bar"><div id="completion"></div></div>
+    <div class="key"><span><i></i>已确认</span><span> <i></i>本次分配</span><span><i></i>尚未分配</span><small>每格为一个样本，编号从 0 开始</small></div>
+    <div id="grid" aria-label="本轮全部样本"></div>
+  </section>
+  <div class="lower">
+    <section class="card">
+      <div class="sectionTitle"><h2 id="batch"></h2><label>节点数 <select id="world" aria-label="节点数"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+      <p id="explain"></p>
+      <div id="tasks"></div>
+      <div class="row actions"><button id="confirm" class="primary">确认所选节点</button><button id="all">本批全部成功</button></div>
+    </section>
+    <aside class="card">
+      <div class="sectionTitle"><h2>恢复记录</h2><span id="left"></span></div>
+      <p id="info" role="status"></p>
+      <ol id="history"></ol>
+      <details><summary>保存和恢复检查点</summary>
+        <p>检查点只保留已确认范围。可保存文本，在同一计划的页面中粘贴并恢复。恢复会替换当前模拟进度。</p>
+        <textarea id="checkpoint" spellcheck="false" aria-label="检查点文本"></textarea>
+        <div class="row"><button id="save">导出当前进度</button><button id="load">恢复文本中的进度</button></div>
+      </details>
+      <div id="error" role="alert" hidden></div>
+    </aside>
+  </div>
+  <footer>仅模拟样本分配和持久化确认。训练框架需自行保存模型、优化器状态和实际数据处理结果。</footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
