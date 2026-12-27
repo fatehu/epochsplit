@@ -20,6 +20,13 @@ pub suberror ManifestError {
 }
 
 #derive(Eq, @debug.Debug)
+pub suberror ReadError {
+  InvalidOffset(Int32)
+  InvalidLimit(Int32)
+  InvalidPosition(Int64)
+}
+
+#derive(Eq, @debug.Debug)
 pub suberror ReceiptError {
   StaleWave
   InvalidRank(Int32)
@@ -101,6 +108,14 @@ pub fn Progress::record(Self, Run) -> Self raise RunError
 pub fn Progress::remaining(Self) -> Int64
 pub fn Progress::save(Self) -> String
 
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct ReadPage {
+  offset : Int32
+  count : Int32
+  slices : ReadOnlyArray[Slice]
+  next : Int32?
+}
+
 pub struct Reader {
   plan : Plan
   // private fields
@@ -136,6 +151,13 @@ pub(all) struct Shard {
 }
 
 #derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Slice {
+  shard : String
+  first : Int32
+  slots : ReadOnlyArray[Int32]
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub struct Task {
   rank : Int32
   runs : ReadOnlyArray[Run]
@@ -148,6 +170,7 @@ pub struct Wave {
   tasks : ReadOnlyArray[Task]
   // private fields
 }
+pub fn Wave::reads(Self, Int32, Int32, Int32) -> ReadPage raise
 
 // Type aliases
 

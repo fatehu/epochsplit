@@ -5,6 +5,7 @@ pub struct Wave {
   batch : Batch
   tasks : ReadOnlyArray[Task]
   priv token : Ref[Bool]
+  priv plan : Plan
 }
 
 ///|
@@ -47,7 +48,12 @@ pub fn Coordinator::dispatch(
     return None
   }
   let tasks = batch.split(world)
-  let wave = Wave::{ batch, tasks, token: Ref(false), }
+  let wave = Wave::{
+    batch,
+    tasks,
+    plan: self.progress.plan,
+    token: Ref(false),
+  }
   self.active = Some(wave)
   Some(wave)
 }
