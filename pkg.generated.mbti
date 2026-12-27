@@ -9,12 +9,22 @@ import {
 // Values
 pub fn manifest(ArrayView[Shard]) -> Manifest raise ManifestError
 
+pub fn plan(Manifest, Settings) -> Plan raise
+
 // Errors
 #derive(Eq, @debug.Debug)
 pub suberror ManifestError {
   BlankId(Int32)
   DuplicateId(String)
   NegativeRows(String, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub suberror SettingsError {
+  MissingRevision
+  NegativeEpoch
+  InvalidBlockSize
+  InvalidGlobalBatch
 }
 
 // Types and methods
@@ -27,10 +37,27 @@ pub struct Manifest {
 pub fn Manifest::at(Self, Int64) -> Sample?
 pub fn Manifest::position(Self, Sample) -> Int64?
 
+#derive(@debug.Debug)
+pub struct Plan {
+  manifest : Manifest
+  settings : Settings
+  // private fields
+}
+pub fn Plan::shard_order(Self) -> ReadOnlyArray[Shard]
+
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Sample {
   shard : String
   row : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Settings {
+  revision : String
+  seed : UInt32
+  epoch : Int32
+  block_size : Int32
+  global_batch : Int32
 }
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
