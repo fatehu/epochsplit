@@ -20,6 +20,12 @@ pub suberror ManifestError {
 }
 
 #derive(Eq, @debug.Debug)
+pub suberror ReceiptError {
+  StaleWave
+  InvalidRank(Int32)
+}
+
+#derive(Eq, @debug.Debug)
 pub suberror RunError {
   InvalidRun(Run)
 }
@@ -47,6 +53,11 @@ pub struct Batch {
 }
 pub fn Batch::split(Self, Int32) -> ReadOnlyArray[Task] raise SplitError
 
+type Coordinator
+pub fn Coordinator::confirm(Self, Wave, Int32) -> Int32 raise ReceiptError
+pub fn Coordinator::dispatch(Self, Int32) -> Wave? raise SplitError
+pub fn Coordinator::snapshot(Self) -> Progress
+
 #derive(@debug.Debug)
 pub struct Manifest {
   shards : ReadOnlyArray[Shard]
@@ -73,6 +84,7 @@ pub struct Progress {
   count : Int64
 }
 pub fn Progress::contains(Self, Int64) -> Bool
+pub fn Progress::coordinator(Self) -> Coordinator
 pub fn Progress::cursor(Self) -> Int64
 pub fn Progress::next(Self) -> Batch?
 pub fn Progress::record(Self, Run) -> Self raise RunError
@@ -119,6 +131,12 @@ pub struct Task {
   count : Int32
 }
 pub fn Task::positions(Self) -> Iter[Int64]
+
+pub struct Wave {
+  batch : Batch
+  tasks : ReadOnlyArray[Task]
+  // private fields
+}
 
 // Type aliases
 
