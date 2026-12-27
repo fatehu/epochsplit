@@ -43,7 +43,15 @@ pub struct Plan {
   settings : Settings
   // private fields
 }
+pub fn Plan::reader(Self) -> Reader
 pub fn Plan::shard_order(Self) -> ReadOnlyArray[Shard]
+
+pub struct Reader {
+  plan : Plan
+  // private fields
+}
+pub fn Reader::at(Self, Int64) -> Sample?
+pub fn Reader::position(Self, Sample) -> Int64?
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Sample {
