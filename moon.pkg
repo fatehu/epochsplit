@@ -1,1 +1,3 @@
-// Pure MoonBit, with no file or runtime dependencies.
+import {
+  "moonbitlang/core/json",
+}

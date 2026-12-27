@@ -26,6 +26,15 @@ pub suberror ReceiptError {
 }
 
 #derive(Eq, @debug.Debug)
+pub suberror RecoveryError {
+  UnknownFormat(String)
+  UnexpectedFieldsOrEncoding
+  SettingsChanged
+  ManifestChanged
+  NonCanonicalRuns(Int32)
+}
+
+#derive(Eq, @debug.Debug)
 pub suberror RunError {
   InvalidRun(Run)
 }
@@ -75,6 +84,7 @@ pub struct Plan {
 }
 pub fn Plan::begin(Self) -> Progress
 pub fn Plan::reader(Self) -> Reader
+pub fn Plan::restore(Self, StringView) -> Progress raise
 pub fn Plan::shard_order(Self) -> ReadOnlyArray[Shard]
 
 #derive(@debug.Debug)
@@ -89,6 +99,7 @@ pub fn Progress::cursor(Self) -> Int64
 pub fn Progress::next(Self) -> Batch?
 pub fn Progress::record(Self, Run) -> Self raise RunError
 pub fn Progress::remaining(Self) -> Int64
+pub fn Progress::save(Self) -> String
 
 pub struct Reader {
   plan : Plan
