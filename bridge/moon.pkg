@@ -1,0 +1,6 @@
+import {
+  "fatehu/epochsplit" @es,
+  "moonbitlang/core/json",
+}
+
+pkgtype(kind: "foreign_library")
