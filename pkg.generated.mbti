@@ -33,6 +33,14 @@ pub suberror SettingsError {
 }
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct Batch {
+  number : Int64
+  window : Run
+  pending : ReadOnlyArray[Run]
+  count : Int32
+}
+
 #derive(@debug.Debug)
 pub struct Manifest {
   shards : ReadOnlyArray[Shard]
@@ -60,6 +68,7 @@ pub struct Progress {
 }
 pub fn Progress::contains(Self, Int64) -> Bool
 pub fn Progress::cursor(Self) -> Int64
+pub fn Progress::next(Self) -> Batch?
 pub fn Progress::record(Self, Run) -> Self raise RunError
 pub fn Progress::remaining(Self) -> Int64
 
