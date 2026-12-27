@@ -20,6 +20,11 @@ pub suberror ManifestError {
 }
 
 #derive(Eq, @debug.Debug)
+pub suberror RunError {
+  InvalidRun(Run)
+}
+
+#derive(Eq, @debug.Debug)
 pub suberror SettingsError {
   MissingRevision
   NegativeEpoch
@@ -43,8 +48,20 @@ pub struct Plan {
   settings : Settings
   // private fields
 }
+pub fn Plan::begin(Self) -> Progress
 pub fn Plan::reader(Self) -> Reader
 pub fn Plan::shard_order(Self) -> ReadOnlyArray[Shard]
+
+#derive(@debug.Debug)
+pub struct Progress {
+  plan : Plan
+  done : ReadOnlyArray[Run]
+  count : Int64
+}
+pub fn Progress::contains(Self, Int64) -> Bool
+pub fn Progress::cursor(Self) -> Int64
+pub fn Progress::record(Self, Run) -> Self raise RunError
+pub fn Progress::remaining(Self) -> Int64
 
 pub struct Reader {
   plan : Plan
@@ -52,6 +69,12 @@ pub struct Reader {
 }
 pub fn Reader::at(Self, Int64) -> Sample?
 pub fn Reader::position(Self, Sample) -> Int64?
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Run {
+  start : Int64
+  end : Int64
+}
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Sample {
